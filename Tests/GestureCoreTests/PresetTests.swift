@@ -6,7 +6,7 @@ final class PresetTests: XCTestCase {
     @MainActor func testSafeDefaultsAndExplicitOverrides() throws {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathComponent("overrides.json")
         let store = PresetStore(file:file)
-        XCTAssertEqual(store.presets.count,66)
+        XCTAssertEqual(store.presets.count,67)
         XCTAssertNil(store.error)
         for id in ["com.apple.Terminal","com.googlecode.iterm2"] { XCTAssertNil(store.plan(action:.closeTab,bundleIdentifier:id)) }
         for id in ["com.apple.Preview","com.apple.Photos","com.apple.Maps"] { XCTAssertNil(store.plan(action:.nextTab,bundleIdentifier:id)) }
@@ -201,6 +201,23 @@ final class PresetTests: XCTestCase {
         XCTAssertTrue(ActionExecutor.isTextInput(role:"AXStaticText",hasEditableAncestor:true))
         XCTAssertFalse(ActionExecutor.isTextInput(role:"AXWebArea",hasEditableAncestor:false))
         XCTAssertFalse(ActionExecutor.isTextInput(role:nil,hasEditableAncestor:false))
+        // Claude Duet: swipes toggle the sidebar and side pane, rotate moves between chats, and
+        // spread opens a new task. Menus first; New Task has no known shortcut, so it is menu-only.
+        let duet = "com.anthropic.aibo.macOS"
+        XCTAssertEqual(store.preset(for:duet)?.name,"Claude Duet")
+        let duetKeys: [GestureAction: String] = [.toggleLeftSidebar:"ctrl+cmd+s", .toggleRightSidebar:"ctrl+cmd+i", .previousTab:"cmd+shift+[", .nextTab:"cmd+shift+]"]
+        for (action, keys) in duetKeys {
+            XCTAssertEqual(store.plan(action:action,bundleIdentifier:duet)?.shortcut,keys,action.rawValue)
+            XCTAssertNotNil(KeyShortcut.parse(keys),keys)
+        }
+        XCTAssertTrue(store.plan(action:.toggleLeftSidebar,bundleIdentifier:duet)?.menuPaths.contains(["View","Hide Sidebar"]) == true)
+        XCTAssertTrue(store.plan(action:.toggleRightSidebar,bundleIdentifier:duet)?.menuPaths.contains(["View","Show Side Pane"]) == true)
+        XCTAssertEqual(store.plan(action:.nextTab,bundleIdentifier:duet)?.menuPaths,[["Go","Next Chat"]])
+        XCTAssertEqual(store.plan(action:.newTab,bundleIdentifier:duet)?.menuPaths.first,["Task","New Task"])
+        XCTAssertNil(store.plan(action:.newTab,bundleIdentifier:duet)?.shortcut)
+        XCTAssertNil(store.plan(action:.closeTab,bundleIdentifier:duet))
+        // Duet is its own app; the Claude desktop preset is unchanged.
+        XCTAssertEqual(store.plan(action:.toggleRightSidebar,bundleIdentifier:"com.anthropic.claudefordesktop")?.shortcut,"cmd+.")
     }
     @MainActor func testEnablingRemovedAppRestoresItsPreservedSettings() {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)

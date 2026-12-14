@@ -1743,6 +1743,72 @@
     "verification": "Starter preset \u2022 physical verification pending"
   },
   {
+    "bundleIdentifier": "com.anthropic.aibo.macOS",
+    "name": "Claude Duet",
+    "actions": {
+      "toggleLeftSidebar": {
+        "menuPaths": [
+          [
+            "View",
+            "Hide Sidebar"
+          ],
+          [
+            "View",
+            "Show Sidebar"
+          ]
+        ],
+        "shortcut": "ctrl+cmd+s"
+      },
+      "toggleRightSidebar": {
+        "menuPaths": [
+          [
+            "View",
+            "Hide Side Pane"
+          ],
+          [
+            "View",
+            "Show Side Pane"
+          ]
+        ],
+        "shortcut": "ctrl+cmd+i"
+      },
+      "nextTab": {
+        "menuPaths": [
+          [
+            "Go",
+            "Next Chat"
+          ]
+        ],
+        "shortcut": "cmd+shift+]"
+      },
+      "previousTab": {
+        "menuPaths": [
+          [
+            "Go",
+            "Previous Chat"
+          ]
+        ],
+        "shortcut": "cmd+shift+["
+      },
+      "newTab": {
+        "menuPaths": [
+          [
+            "Task",
+            "New Task"
+          ],
+          [
+            "File",
+            "New Task"
+          ]
+        ],
+        "shortcut": null
+      }
+    },
+    "rotateEnabled": true,
+    "closeEnabled": false,
+    "verification": "Paul requested 2026-12-14. Bundle ID and menu titles read from Claude Duet 1.261212 (Info.plist and its localized menu strings); sidebar, side pane, and chat shortcuts from Paul's screenshots of the View and Go menus. New Task (Task menu, or File as a fallback) is menu-only because its shortcut is unknown. Pinch off."
+  },
+  {
     "bundleIdentifier": "com.openai.chat",
     "name": "ChatGPT",
     "actions": {
