@@ -1720,6 +1720,71 @@
     {
       "actions": {
         "newTab": {
+          "menuPaths": [
+            [
+              "Task",
+              "New Task"
+            ],
+            [
+              "File",
+              "New Task"
+            ]
+          ],
+          "shortcut": null
+        },
+        "nextTab": {
+          "menuPaths": [
+            [
+              "Go",
+              "Next Chat"
+            ]
+          ],
+          "shortcut": "cmd+shift+]"
+        },
+        "previousTab": {
+          "menuPaths": [
+            [
+              "Go",
+              "Previous Chat"
+            ]
+          ],
+          "shortcut": "cmd+shift+["
+        },
+        "toggleLeftSidebar": {
+          "menuPaths": [
+            [
+              "View",
+              "Hide Sidebar"
+            ],
+            [
+              "View",
+              "Show Sidebar"
+            ]
+          ],
+          "shortcut": "ctrl+cmd+s"
+        },
+        "toggleRightSidebar": {
+          "menuPaths": [
+            [
+              "View",
+              "Hide Side Pane"
+            ],
+            [
+              "View",
+              "Show Side Pane"
+            ]
+          ],
+          "shortcut": "ctrl+cmd+i"
+        }
+      },
+      "bundleIdentifier": "com.anthropic.aibo.macOS",
+      "closeEnabled": false,
+      "name": "Claude Duet",
+      "rotateEnabled": true
+    },
+    {
+      "actions": {
+        "newTab": {
           "menuPaths": [],
           "shortcut": "cmd+n"
         },
@@ -2973,6 +3038,6 @@
       "rotateEnabled": false
     }
   ],
-  "revision": 9,
+  "revision": 10,
   "schemaVersion": 1
 }
