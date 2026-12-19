@@ -2483,6 +2483,18 @@
     },
     {
       "actions": {
+        "toggleLeftSidebar": {
+          "menuPaths": [],
+          "shortcut": "cmd+shift+d"
+        }
+      },
+      "bundleIdentifier": "com.1password.1password",
+      "closeEnabled": false,
+      "name": "1Password",
+      "rotateEnabled": false
+    },
+    {
+      "actions": {
         "nextTab": {
           "menuPaths": [
             [
@@ -3038,6 +3050,6 @@
       "rotateEnabled": false
     }
   ],
-  "revision": 10,
+  "revision": 11,
   "schemaVersion": 1
 }
